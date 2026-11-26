@@ -4,7 +4,7 @@ Module: Products Catalog, Categories, Brands, Search, Product Page, Reviews
 URL: `https://automationexercise.com/products`
 
 ### CAT-001: Browse all products and check product cards
-Priority: High | Status: Not executed  
+Priority: High | Status: Pass  
 Precondition: User is on the home page `/`.
 
 **Steps:**
@@ -14,7 +14,7 @@ Precondition: User is on the home page `/`.
 Expected: Opens `/products`. Product cards load with visible images (no `404` errors in Network), product name, price (`Rs. ...`), `Add to cart` button, and `View Product` link.
 
 ### CAT-002: Filter products by category and subcategory [EP]
-Priority: High | Status: Not executed  
+Priority: High | Status: Fail (BUG-003)  
 Precondition: User is on `/` or `/products`.
 
 **Steps:**
@@ -25,7 +25,7 @@ Precondition: User is on `/` or `/products`.
 Expected: Selecting `Women` > `Dress` opens `/category_products/...` with heading `WOMEN - DRESS PRODUCTS` and shows only dresses. Selecting `Men` > `Tshirts` updates the heading to `MEN - TSHIRTS PRODUCTS` and filters the grid accordingly.
 
 ### CAT-003: Filter by brand and compare card count with sidebar number
-Priority: Medium | Status: Not executed  
+Priority: Medium | Status: Pass  
 Precondition: User is on `/products`.
 
 **Steps:**
@@ -36,7 +36,7 @@ Precondition: User is on `/products`.
 Expected: Heading updates to `BRAND - <BRAND NAME> PRODUCTS`, and the number of shown cards matches the count in the sidebar (if they don't match, log it as a bug).
 
 ### CAT-004: Search products with valid keywords [EP]
-Priority: High | Status: Not executed  
+Priority: High | Status: Fail (BUG-003, BUG-004)  
 Precondition: User is on `/products`.  
 Test data: `"Top"`, `"top"`, `"Blue"`
 
@@ -48,7 +48,7 @@ Test data: `"Top"`, `"top"`, `"Blue"`
 Expected: Shown products match the search keyword. Uppercase and lowercase queries return the same items, and partial words find matching titles.
 
 ### CAT-005: Search with empty input, unknown word, and special characters [BVA / Negative]
-Priority: Medium | Status: Not executed  
+Priority: Medium | Status: Pass  
 Precondition: User is on `/products`.  
 Test data: `""` (empty), `"   "` (spaces), `"NonExistentProductXYZ999"`, `"<script>alert(1)</script>"`
 
@@ -60,7 +60,7 @@ Test data: `""` (empty), `"   "` (spaces), `"NonExistentProductXYZ999"`, `"<scri
 Expected: No HTTP `500` errors or broken page layout. Empty/unknown queries show either a clean empty state or the full list, and `<script>` tags are treated as plain text (no popup alert / XSS).
 
 ### CAT-006: Check product detail page attributes
-Priority: High | Status: Not executed  
+Priority: High | Status: Pass  
 Precondition: User is on `/products`.
 
 **Steps:**
@@ -70,7 +70,7 @@ Precondition: User is on `/products`.
 Expected: Product name, category, price, `Availability`, `Condition`, `Brand`, `Quantity` input, `Add to cart` button, and `Write Your Review` section are all visible with no missing or broken values.
 
 ### CAT-007: Submit a product review (valid and invalid inputs) [EP]
-Priority: Low | Status: Not executed  
+Priority: Low | Status: Pass  
 Precondition: User is on `/product_details/1`.
 
 **Steps:**

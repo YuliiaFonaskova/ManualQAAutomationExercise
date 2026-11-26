@@ -4,7 +4,7 @@ Module: Signup, Login, Logout, Delete Account
 URL: `https://automationexercise.com/login`  
 
 ### AUTH-001: Register a new user (happy path)
-Priority: Critical | Status: Not executed  
+Priority: Critical | Status: Pass  
 Precondition: Logged out. Prepare a new unique email (for example `yuliia.test.2611@example.com`, since the site is public and common emails are already taken).  
 Test data: Name `Yuliia QA`, Password `StrongPass!123`, Title `Mrs.`, DOB `15 May 1995`, Address `123 Main St`, Country `Canada`, State `Ontario`, City `Toronto`, Zipcode `M5V 2T6`, Mobile `+14165550199`
 
@@ -18,7 +18,7 @@ Test data: Name `Yuliia QA`, Password `StrongPass!123`, Title `Mrs.`, DOB `15 Ma
 Expected: The page shows `ACCOUNT CREATED!`. After clicking `Continue`, the header updates to `Logged in as Yuliia QA` and shows `Logout` and `Delete Account`.
 
 ### AUTH-002: Try to register with an already existing email
-Priority: High | Status: Not executed  
+Priority: High | Status: Pass  
 Precondition: An account with this email already exists; user is logged out.
 
 **Steps:**
@@ -29,7 +29,7 @@ Precondition: An account with this email already exists; user is logged out.
 Expected: Registration does not proceed to `/signup`. Error text `Email Address already exist!` is shown on the page.
 
 ### AUTH-003: Signup email format checks [EP]
-Priority: Medium | Status: Not executed  
+Priority: Medium | Status: Pass  
 Precondition: User is on `/login`.  
 Test data: `yuliia.example.com` (no @), `yuliia@` (no domain), empty field / spaces only
 
@@ -40,7 +40,7 @@ Test data: `yuliia.example.com` (no @), `yuliia@` (no domain), empty field / spa
 Expected: Validation blocks submission in all 3 cases and keeps the user on `/login`.
 
 ### AUTH-004: Registration validation: required vs. optional fields, spaces, dates, and field formats [BVA / EP]
-Priority: Medium | Status: Not executed  
+Priority: Medium | Status: Pass  
 Precondition: User passed the first signup step and is on `/signup`.
 
 **Steps:**
@@ -53,7 +53,7 @@ Expected:
 - Note whether the form accepts spaces-only text, a 1-char password, `31 February`, or letters in Mobile Number (log serious validation gaps as bugs).
 
 ### AUTH-005: Login with valid credentials [State Transition]
-Priority: Critical | Status: Not executed  
+Priority: Critical | Status: Pass  
 Precondition: Active test account exists; user is logged out.
 
 **Steps:**
@@ -64,7 +64,7 @@ Precondition: Active test account exists; user is logged out.
 Expected: Redirects to the home page (`302` -> `200` or `200` in DevTools Network). The header shows `Logged in as <Name>`, `Logout`, and `Delete Account`.
 
 ### AUTH-006: Login with wrong password or unknown email [EP]
-Priority: High | Status: Not executed  
+Priority: High | Status: Pass  
 Precondition: User is on `/login`.  
 Test data:
 - Valid email + wrong password (`WrongPass999`)
@@ -77,7 +77,7 @@ Test data:
 Expected: In both cases login fails with the same message `Your email or password is incorrect!` (doesn't reveal whether the email exists in the database).
 
 ### AUTH-007: Logout ends session properly [State Transition]
-Priority: High | Status: Not executed  
+Priority: High | Status: Pass  
 Precondition: User is logged in.
 
 **Steps:**
@@ -87,7 +87,7 @@ Precondition: User is logged in.
 Expected: Redirects to `/login`, header changes back to `Signup / Login`. Going back and refreshing does not restore the logged-in session.
 
 ### AUTH-008: Delete account and check re-login [State Transition]
-Priority: High | Status: Not executed  
+Priority: High | Status: Pass  
 Precondition: Logged in with a disposable test account (not your main one).
 
 **Steps:**
