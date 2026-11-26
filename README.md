@@ -1,71 +1,38 @@
-# Manual QA Portfolio — Automation Exercise (UI + API)
+# Manual QA Portfolio: Automation Exercise
 
-A dedicated **Manual Quality Assurance** portfolio repository demonstrating structured requirements & risk analysis, formal test design, cross-browser & responsive testing, Chrome DevTools investigation, and REST API testing in Postman.
+This repository contains my manual QA documentation and test runs for [Automation Exercise](https://automationexercise.com/) (web store + its REST API on [/api_list](https://automationexercise.com/api_list)).
 
-- **System Under Test (Web UI):** [`https://automationexercise.com/`](https://automationexercise.com/)
-- **System Under Test (REST API):** [`https://automationexercise.com/api_list`](https://automationexercise.com/api_list)
-- **Scope Constraint:** **100% Manual QA artifacts** (zero automated test code).
-- **Author:** Yuliia Fonaskova — QA Engineer with 6+ years of e-commerce operations experience (Content Manager & Head of E-commerce Department).
+I already have a few automation projects on Toolshop, so here I wanted to focus strictly on manual QA without test code: how I break down requirements, spot business risks, design test cases, check issues in Chrome DevTools, and test API requests in Postman.
 
----
+Since I have 6+ years of experience in e-commerce (as a content manager and head of an e-commerce department), I paid special attention to real online store pain points: keeping cart items after a guest registers at checkout, quantity and price math, catalog filters vs. displayed counts, form validation, and invoice downloads.
 
-## Project Status
+## Current progress
 
-| Phase | Status |
-| :--- | :--- |
-| 1. Product & Risk Analysis | Completed |
-| 2. Test Plan & Test Design | Completed |
-| 3. Checklists & Detailed Test Cases | Ready for Execution |
-| 4. Exploratory Testing & Bug Reports | Pending Execution |
-| 5. API Testing in Postman (`/api_list`) | Pending Execution |
-| 6. Final Test Summary Report | Pending Execution |
+- Product & risk analysis: done
+- Test plan: done
+- Functional & responsive checklist: ready to run
+- Test cases (4 modules): ready to run
+- Exploratory testing & bug reports: in progress
+- Postman API testing (`/api_list`): planned next
 
----
+## What I'm testing and how
 
-## E-Commerce QA Focus Areas
+- **UI & cross-browser:** Chrome (main full run + DevTools Network/Console + mobile viewports `1920x1080`, `1366x768`, `390x844`), plus core purchase flow checks in Firefox and Edge.
+- **Test design techniques:**
+  - Equivalence Partitioning for email validation, search inputs, registration fields, and payment forms
+  - Boundary Value Analysis for product quantity (`-1`, `0`, `1`, `4`), password length, and empty search queries
+  - Decision Table for checkout rules (guest vs. logged-in user, empty vs. non-empty cart, valid vs. invalid payment)
+  - State Transition for account lifecycle (signup, logout, delete, re-login) and cart persistence
+- **API testing:** Postman Desktop (checking status codes, JSON `responseCode` vs. actual HTTP status, payloads, and negative cases from `/api_list`).
 
-Drawing on hands-on e-commerce domain experience, test coverage prioritizes business-critical conversion and catalog integrity risks:
-- **Conversion Funnel Continuity:** Guest cart persistence across the mandatory `Register / Login` checkout gate.
-- **Pricing & Quantity Integrity:** Boundary checks (`-1`, `0`, `1`, `4`, non-numeric) on product quantities and line-item totals.
-- **Checkout, Mock Payment & Post-Purchase:** Delivery/billing address verification, card field validation, order confirmation, and invoice file download.
-- **Catalog & Discovery:** Category hierarchy (`Women`, `Men`, `Kids`), Brand counts vs. grid results, and keyword search edge cases.
-- **API Contract Hygiene:** Validating actual HTTP transport status codes against embedded JSON `responseCode` fields across all 14 `/api_list` scenarios.
+## Repository contents
 
----
+- `docs/01-product-and-risk-analysis.md` - store modules, testing scope, and risk matrix
+- `docs/02-test-plan.md` - test strategy, browsers, screen sizes, entry/exit criteria, severity/priority rules
+- `checklists/functional-and-ui-checklist.md` - functional, cross-browser, and responsive checklist
+- `test-cases/01-auth-and-account.md` - signup, login, logout, account deletion
+- `test-cases/02-catalog-and-search.md` - catalog, category/brand filters, search, product page, reviews
+- `test-cases/03-cart-and-checkout.md` - cart math, checkout rules, payment, invoice download
+- `test-cases/04-contact-and-forms.md` - Contact Us form with file upload and footer newsletter
 
-## Test Design Techniques Applied
-
-- **Equivalence Partitioning (EP):** Email formats, search queries, registration inputs, payment fields, file attachments.
-- **Boundary Value Analysis (BVA):** Quantity inputs, password length boundaries, expiry month/year edges.
-- **Decision Table Testing:** Checkout authorization × cart state × payment validation combinations.
-- **State Transition Testing:** Account lifecycle (`Unregistered → Active → Logged Out → Deleted → Login Attempt`) and Cart lifecycle (`Guest → Authenticated → Order Placed → Empty`).
-
----
-
-## Tools & Test Environment
-
-- **Browsers:** Google Chrome, Mozilla Firefox, Microsoft Edge (Desktop)
-- **Responsive Emulation:** Chrome DevTools Device Mode (`1920×1080`, `1366×768`, `390×844`)
-- **Diagnostics:** Chrome DevTools (`Network`, `Console`, `Application`)
-- **API Testing:** Postman Desktop
-
----
-
-## Repository Structure
-
-```text
-ManualQAAutomationExercise/
-├── README.md
-├── docs/
-│   ├── 01-product-and-risk-analysis.md   # E-commerce product map, In/Out-of-Scope, Risk Matrix
-│   └── 02-test-plan.md                   # Strategy, test design mapping, browser matrix, criteria
-├── checklists/
-│   └── functional-and-ui-checklist.md    # Cross-browser & responsive functional coverage checklist
-└── test-cases/
-    ├── 01-auth-and-account.md            # Registration, login, logout, account deletion
-    ├── 02-catalog-and-search.md          # Catalog, categories, brands, search, reviews
-    ├── 03-cart-and-checkout.md           # Cart math, checkout decision table, payment, invoice
-    └── 04-contact-and-forms.md           # Contact Us (file upload + JS alert), newsletter
-```
-
-> **Upcoming deliverables (post-execution):** verified defect reports with DevTools screenshots (`bug-reports/`), exported Postman collection + API test report (`api-testing/`), and the final `docs/03-test-summary-report.md`.
+Bug reports (`bug-reports/`), exported Postman files (`api-testing/`), and the final summary report will be added once I finish running the tests.
