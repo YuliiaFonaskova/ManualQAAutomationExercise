@@ -3,7 +3,7 @@
 - **Module:** Home & Global Navigation (`NAV-02`)
 - **Severity:** Medium (the logo is partially covered, making it harder to see and click to return home)
 - **Priority:** P3 (hurts first impression and navigation usability, though menu links below still work)
-- **Environment:** Google Chrome (Desktop), Windows, `https://automationexercise.com/`
+- **Environment:** Google Chrome 158.0.8127.37 (64-bit), Windows 10 Home 22H2, `https://automationexercise.com/`
 - **Status:** Open
 
 ## Preconditions

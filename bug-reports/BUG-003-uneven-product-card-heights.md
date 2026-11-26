@@ -3,7 +3,7 @@
 - **Module:** Catalog, Categories & Search (`CAT-02`, `CAT-04`)
 - **Severity:** Medium (misaligns prices/CTAs across rows and leaves empty gaps in the search results grid)
 - **Priority:** P3 (noticeably hurts storefront layout and catalog browsing)
-- **Environment:** Google Chrome (Desktop), Windows, `https://automationexercise.com/`
+- **Environment:** Google Chrome 158.0.8127.37 (64-bit), Windows 10 Home 22H2, `https://automationexercise.com/`
 - **Status:** Open
 
 ## Preconditions

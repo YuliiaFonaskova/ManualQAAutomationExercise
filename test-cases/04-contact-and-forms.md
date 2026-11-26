@@ -4,7 +4,7 @@ Module: Contact Us (`/contact_us`) and Footer Subscription
 URL: `https://automationexercise.com/contact_us`
 
 ### FORM-001: Submit Contact Us form with a file attachment (happy path)
-Priority: High | Status: Not executed  
+Priority: High | Status: Pass  
 Precondition: Have a small test file ready on disk (e.g. `sample.txt` or a small `.png` under 1 MB).  
 Test data: Name `Yuliia QA`, Email `yuliia.contact@example.com`, Subject `Order Inquiry`, Message `Testing contact form with attachment.`
 
@@ -18,7 +18,7 @@ Test data: Name `Yuliia QA`, Email `yuliia.contact@example.com`, Subject `Order 
 Expected: Shows `Success! Your details have been submitted successfully.`. Clicking `Home` returns to `/`.
 
 ### FORM-002: Cancel browser confirmation popup and check email validation [EP / State Transition]
-Priority: Medium | Status: Not executed  
+Priority: Medium | Status: Pass  
 Precondition: User is on `/contact_us`.
 
 **Steps:**
@@ -29,7 +29,7 @@ Precondition: User is on `/contact_us`.
 Expected: Steps 1 and 2 block submission when Email is missing or invalid. Clicking `Cancel` in Step 3 stops the form from submitting and does not show the success banner.
 
 ### FORM-003: Submit with only Email and test unusual file types [BVA / Negative]
-Priority: Low | Status: Not executed  
+Priority: Low | Status: Fail (BUG-010, BUG-011)  
 Precondition: User is on `/contact_us`.
 
 **Steps:**
@@ -39,7 +39,7 @@ Precondition: User is on `/contact_us`.
 Expected: Required fields are enforced clearly, and uploading unexpected files does not cause a `500` server error (log any crash or unhandled error as a bug).
 
 ### FORM-004: Footer newsletter subscription on Home and Cart pages [EP]
-Priority: Medium | Status: Not executed  
+Priority: Medium | Status: Pass  
 Precondition: User is on `/` (then repeat on `/view_cart`).  
 Test data: Valid `yuliia.news@example.com`; invalid `""`, `"plainaddress"`, `"user@.com"`
 

@@ -3,7 +3,7 @@
 - **Module:** Shopping Cart & Checkout (`CART-002`, `CART-05`)
 - **Severity:** Critical (breaks core e-commerce pricing and allows checking out with a negative `Total Amount`)
 - **Priority:** P1 (urgent business-logic bug with direct financial impact)
-- **Environment:** Google Chrome (Desktop), Windows, `https://automationexercise.com/product_details/1` -> `/view_cart` -> `/checkout`
+- **Environment:** Google Chrome 158.0.8127.37 (64-bit), Windows 10 Home 22H2, `https://automationexercise.com/product_details/1` -> `/view_cart` -> `/checkout`
 - **Status:** Open
 
 ## Preconditions

@@ -3,7 +3,7 @@
 - **Module:** Shopping Cart & Navigation (`CART-02`)
 - **Severity:** Low (the modal can be dismissed by clicking `Continue Shopping`, though it blocks the product page until closed)
 - **Priority:** P4 (minor UX inconvenience during back-navigation)
-- **Environment:** Google Chrome (Desktop), Windows, `https://automationexercise.com/product_details/1`
+- **Environment:** Google Chrome 158.0.8127.37 (64-bit), Windows 10 Home 22H2, `https://automationexercise.com/product_details/1`
 - **Status:** Open
 
 ## Preconditions

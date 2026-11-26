@@ -3,7 +3,7 @@
 - **Module:** Home & Global Navigation (`NAV-01`)
 - **Severity:** Low (site functions normally, but intended fonts fail to load and trigger browser security blocks)
 - **Priority:** P4 (cosmetic typography fallback + console noise; easy fix by switching `http://` to `https://`)
-- **Environment:** Google Chrome (Desktop), Windows, `https://automationexercise.com/`
+- **Environment:** Google Chrome 158.0.8127.37 (64-bit), Windows 10 Home 22H2, `https://automationexercise.com/`
 - **Status:** Open
 
 ## Preconditions

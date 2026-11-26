@@ -27,10 +27,10 @@ Author: Yuliia Fonaskova
 
 ## 4. Browsers and test environments
 
-All testing is done manually on Windows against `https://automationexercise.com/`.
+All testing is done manually on Windows 10 Home 22H2 against `https://automationexercise.com/`.
 
 ### Desktop browsers
-- **Google Chrome (latest):** Full execution of all checklist items and test cases, DevTools inspection (`Network`, `Console`), and mobile viewport checks.
+- **Google Chrome 158.0.8127.37 (64-bit):** Full execution of all checklist items and test cases, DevTools inspection (`Network`, `Console`), and mobile viewport checks.
 - **Mozilla Firefox (latest):** Cross-browser smoke checks and main purchase flow (`Products -> Cart -> Checkout -> Payment -> Invoice`), plus Contact Us file upload and JS alert check.
 - **Microsoft Edge (latest):** Cross-browser smoke checks, main purchase flow, invoice download, and footer subscription.
 

@@ -3,7 +3,7 @@
 - **Module:** Catalog & Search (`CAT-04`)
 - **Severity:** Medium (keyboard submission does not work; users have to click the search icon button manually)
 - **Priority:** P3 (common e-commerce UX and keyboard accessibility issue, though a mouse-click workaround exists)
-- **Environment:** Google Chrome (Desktop), Windows, `https://automationexercise.com/products`
+- **Environment:** Google Chrome 158.0.8127.37 (64-bit), Windows 10 Home 22H2, `https://automationexercise.com/products`
 - **Status:** Open
 
 ## Preconditions

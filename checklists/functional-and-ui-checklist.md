@@ -60,17 +60,17 @@ Status marks: `[ ]` Pending | `[P]` Pass | `[F]` Fail | `[B]` Blocked
 
 | ID | What to check | Chrome | Firefox | Edge | Notes |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| `FORM‑01` | `/contact_us` submits form with a file attachment, handles the browser JS popup, and shows success text | [ ] | [ ] | [ ] | |
-| `FORM‑02` | `/contact_us` validates required email and handles empty/invalid inputs | [ ] | [ ] | [ ] | |
-| `FORM‑03` | Footer `Subscription` works with a valid email on both Home and Cart pages (`You have been successfully subscribed!`) | [ ] | [ ] | [ ] | |
-| `FORM‑04` | Footer `Subscription` blocks invalid email formats | [ ] | [ ] | [ ] | |
+| `FORM‑01` | `/contact_us` submits form with a file attachment, handles the browser JS popup, and shows success text | [P] | [ ] | [ ] | |
+| `FORM‑02` | `/contact_us` validates required email and handles empty/invalid inputs | [F] | [ ] | [ ] | Email validated, but empty Message/Subject & `.exe` upload accepted (`BUG-010`, `BUG-011`) |
+| `FORM‑03` | Footer `Subscription` works with a valid email on both Home and Cart pages (`You have been successfully subscribed!`) | [P] | [ ] | [ ] | Duplicate emails also trigger success without warning (`UX-05`) |
+| `FORM‑04` | Footer `Subscription` blocks invalid email formats | [P] | [ ] | [ ] | Typed text uses low-contrast light gray (`UX-06`) |
 
 ## 6. Screen Sizes and Layout (Chrome DevTools Device Mode)
 
 | ID | Screen size | What to check | Status | Notes |
 | :--- | :--- | :--- | :---: | :--- |
-| `RWD‑01` | `1920 x 1080` | No broken images, overlapping banners, or crooked product cards | [ ] | |
-| `RWD‑02` | `1366 x 768` | Header menu fits cleanly; checkout buttons are easy to see and click | [ ] | |
-| `RWD‑03` | `390 x 844` (Mobile) | No horizontal page scroll on Home, Products, Product Details, Cart, and Checkout | [ ] | |
-| `RWD‑04` | `390 x 844` (Mobile) | Mobile menu (hamburger icon) opens and closes properly | [ ] | |
-| `RWD‑05` | `390 x 844` (Mobile) | Ads or sticky blocks do not cover `Add to cart`, `Proceed To Checkout`, or `Pay` buttons | [ ] | |
+| `RWD‑01` | `1920 x 1080` | No broken images, overlapping banners, or crooked product cards | [F] | Top ad overlaps logo (`BUG-001`), uneven cards (`BUG-003`), stretched thumbnail (`BUG-009`) |
+| `RWD‑02` | `1366 x 768` | Header menu fits cleanly; checkout buttons are easy to see and click | [P] | Desktop layout works (apart from site-wide `BUG-001`) |
+| `RWD‑03` | `390 x 844` (Mobile) | No horizontal page scroll on Home, Products, Product Details, Cart, and Checkout | [F] | Cart `Total`/`X` clipped by table scroll; Contact Us footer leaves right gap (`BUG-012`) |
+| `RWD‑04` | `390 x 844` (Mobile) | Mobile menu (hamburger icon) opens and closes properly | [F] | No hamburger menu on `393x852`; 10 links stack into 3 rows (`BUG-012`) |
+| `RWD‑05` | `390 x 844` (Mobile) | Ads or sticky blocks do not cover `Add to cart`, `Proceed To Checkout`, or `Pay` buttons | [P] | `Proceed To Checkout` and CTAs remain clickable on `393x852` |

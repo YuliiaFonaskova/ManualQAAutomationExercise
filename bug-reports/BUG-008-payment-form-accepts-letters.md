@@ -3,7 +3,7 @@
 - **Module:** Checkout & Payment (`CART-006`, `CART-09`)
 - **Severity:** Medium (empty fields are blocked, but card number, CVC, and expiry fields perform no numeric or date validation)
 - **Priority:** P2 (accepts invalid payment data and confirms the order)
-- **Environment:** Google Chrome (Desktop), Windows, `https://automationexercise.com/payment`
+- **Environment:** Google Chrome 158.0.8127.37 (64-bit), Windows 10 Home 22H2, `https://automationexercise.com/payment`
 - **Status:** Open
 
 ## Preconditions

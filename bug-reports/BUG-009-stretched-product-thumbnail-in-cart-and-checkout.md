@@ -3,7 +3,7 @@
 - **Module:** Shopping Cart & Checkout (`CART-08`)
 - **Severity:** Low (cosmetic image distortion; item name, price, and totals remain readable)
 - **Priority:** P4 (visual polish issue on the cart/checkout summary table)
-- **Environment:** Google Chrome (Desktop), Windows, `https://automationexercise.com/view_cart` and `/checkout`
+- **Environment:** Google Chrome 158.0.8127.37 (64-bit), Windows 10 Home 22H2, `https://automationexercise.com/view_cart` and `/checkout`
 - **Status:** Open
 
 ## Preconditions

@@ -25,3 +25,15 @@ These are usability and conversion-flow notes collected during manual testing of
 - **Observation:** The `Quantity` value inside `/view_cart` is read-only (`disabled`/static button), so users cannot increase or decrease quantity in the cart.
 - **E-commerce impact:** To adjust quantity (or fix a mistake), shoppers have to delete the item and go back to `/product_details/{id}` to add it again.
 - **Suggestion:** Add `+` / `-` controls or an editable quantity input (`min="1"`) directly in the cart row.
+
+### UX-05: Repeated newsletter subscription shows success again instead of "already subscribed"
+- **Where:** Footer `SUBSCRIPTION` (Home, Cart)
+- **Observation:** Submitting the same email address twice in the footer subscription field shows `"You have been successfully subscribed!"` every time without detecting duplicates.
+- **E-commerce impact:** On a live store, users cannot tell if they are already on the mailing list or if duplicate records are being created.
+- **Suggestion:** Return an informational message like `"This email is already subscribed"` for duplicate addresses.
+
+### UX-06: Low-contrast light gray text in Subscription input
+- **Where:** Footer `SUBSCRIPTION` input
+- **Observation:** Text typed into the email input renders in light gray (almost identical to the placeholder color) on a white background, even when entering invalid or valid addresses.
+- **E-commerce impact:** Low contrast reduces readability and makes typed text look like an unedited placeholder.
+- **Suggestion:** Use dark text color (`#333` or `#000`) for user-typed values while keeping light gray only for placeholder text.
