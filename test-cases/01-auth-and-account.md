@@ -39,17 +39,18 @@ Test data: `yuliia.example.com` (no @), `yuliia@` (no domain), empty field / spa
 
 Expected: Validation blocks submission in all 3 cases and keeps the user on `/login`.
 
-### AUTH-004: Required fields, short password, and letters in phone field [BVA / EP]
+### AUTH-004: Registration validation: required vs. optional fields, spaces, dates, and field formats [BVA / EP]
 Priority: Medium | Status: Not executed  
 Precondition: User passed the first signup step and is on `/signup`.
 
 **Steps:**
 1. Leave required fields (`Password`, `First name`, `Last name`, `Address`, `State`, `City`, `Zipcode`, `Mobile Number`) empty and click `Create Account`.
-2. Fill all required fields, then try a 1-character password (`a`) and letters in Mobile Number (`abcdef`).
+2. Fill only the required fields (leave `Title`, `Date of Birth`, checkboxes, `Company`, and `Address 2` empty) and click `Create Account`.
+3. On a new signup, test spaces only (`"   "`) in required text fields, a 1-character password (`a`), `31 February` in Date of Birth, and letters in Mobile Number (`abcdef`).
 
 Expected:
-- Empty required fields must stop form submission.
-- Note whether the site accepts a 1-char password or letters in the phone number (log as a validation/UX issue if it silently lets them through).
+- Empty required fields block submission, while leaving optional fields empty still lets the user register.
+- Note whether the form accepts spaces-only text, a 1-char password, `31 February`, or letters in Mobile Number (log serious validation gaps as bugs).
 
 ### AUTH-005: Login with valid credentials [State Transition]
 Priority: Critical | Status: Not executed  
