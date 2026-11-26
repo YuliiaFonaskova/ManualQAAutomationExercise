@@ -1,88 +1,76 @@
-# Functional, Cross-Browser & Responsive Checklist
+# Functional, Cross-Browser and Responsive Checklist
 
-**Target SUT:** `https://automationexercise.com/`  
-**Execution Status Legend:** `[ ]` Pending | `[P]` Pass | `[F]` Fail | `[B]` Blocked  
+Target site: `https://automationexercise.com/`  
+Status marks: `[ ]` Pending | `[P]` Pass | `[F]` Fail | `[B]` Blocked
 
----
+## 1. Home and Navigation
 
-## 1. Home & Global Navigation
-
-| ID | Check Description | Chrome | Firefox | Edge | Notes |
+| ID | What to check | Chrome | Firefox | Edge | Notes |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| **CHK-NAV-01** | Home page loads with HTTP 200 and no blocking JS errors in `Console` | [ ] | [ ] | [ ] | |
-| **CHK-NAV-02** | Header logo redirects to `/` from any internal page | [ ] | [ ] | [ ] | |
-| **CHK-NAV-03** | All header links (`Home`, `Products`, `Cart`, `Signup / Login`, `Test Cases`, `API Testing`, `Contact us`) navigate to expected routes | [ ] | [ ] | [ ] | |
-| **CHK-NAV-04** | Active navigation item is visually highlighted | [ ] | [ ] | [ ] | |
-| **CHK-NAV-05** | Hero carousel arrows/indicators switch slides smoothly | [ ] | [ ] | [ ] | |
-| **CHK-NAV-06** | `Scroll Up` anchor button (bottom-right) scrolls smoothly back to top | [ ] | [ ] | [ ] | |
-| **CHK-NAV-07** | `Recommended Items` carousel displays products and allows `Add to cart` | [ ] | [ ] | [ ] | |
+| **NAV-01** | Home page loads with HTTP 200 and no blocking JS errors in `Console` | [ ] | [ ] | [ ] | |
+| **NAV-02** | Clicking the header logo returns to `/` from any page | [ ] | [ ] | [ ] | |
+| **NAV-03** | All top menu links (`Home`, `Products`, `Cart`, `Signup / Login`, `Test Cases`, `API Testing`, `Contact us`) open the right pages | [ ] | [ ] | [ ] | |
+| **NAV-04** | Currently open menu tab is highlighted | [ ] | [ ] | [ ] | |
+| **NAV-05** | Top hero slider arrows and dots switch slides properly | [ ] | [ ] | [ ] | |
+| **NAV-06** | `Scroll Up` arrow button at the bottom-right scrolls back to the top | [ ] | [ ] | [ ] | |
+| **NAV-07** | `Recommended Items` slider at the bottom scrolls and `Add to cart` works there | [ ] | [ ] | [ ] | |
 
----
+## 2. Registration, Login and Account
 
-## 2. Authentication & Account Management
-
-| ID | Check Description | Chrome | Firefox | Edge | Notes |
+| ID | What to check | Chrome | Firefox | Edge | Notes |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| **CHK-AUTH-01** | New User Signup accepts valid `Name` + unique `Email` and opens `ENTER ACCOUNT INFORMATION` | [ ] | [ ] | [ ] | |
-| **CHK-AUTH-02** | Signup rejects already registered email with `"Email Address already exist!"` | [ ] | [ ] | [ ] | |
-| **CHK-AUTH-03** | Required vs. optional fields are enforced on the registration form | [ ] | [ ] | [ ] | |
-| **CHK-AUTH-04** | Submitting valid registration displays `"ACCOUNT CREATED!"` and logs user in (`Logged in as <name>`) | [ ] | [ ] | [ ] | |
-| **CHK-AUTH-05** | Login with valid email + password succeeds and updates header (`Logout`, `Delete Account`) | [ ] | [ ] | [ ] | |
-| **CHK-AUTH-06** | Login with invalid credentials shows `"Your email or password is incorrect!"` | [ ] | [ ] | [ ] | |
-| **CHK-AUTH-07** | `Logout` terminates authenticated session and redirects to `/login` | [ ] | [ ] | [ ] | |
-| **CHK-AUTH-08** | `Delete Account` displays `"ACCOUNT DELETED!"` and prevents subsequent login with deleted credentials | [ ] | [ ] | [ ] | |
+| **AUTH-01** | Initial signup accepts valid `Name` and new `Email`, and opens the full registration form | [ ] | [ ] | [ ] | |
+| **AUTH-02** | Signup blocks an already registered email with `Email Address already exist!` | [ ] | [ ] | [ ] | |
+| **AUTH-03** | Required vs. optional fields are handled correctly on the registration form | [ ] | [ ] | [ ] | |
+| **AUTH-04** | Valid registration shows `ACCOUNT CREATED!` and logs the user in (`Logged in as <name>`) | [ ] | [ ] | [ ] | |
+| **AUTH-05** | Login with valid credentials works and updates the header (`Logout`, `Delete Account`) | [ ] | [ ] | [ ] | |
+| **AUTH-06** | Login with wrong email or password shows `Your email or password is incorrect!` | [ ] | [ ] | [ ] | |
+| **AUTH-07** | `Logout` ends the session and redirects to `/login` | [ ] | [ ] | [ ] | |
+| **AUTH-08** | `Delete Account` shows `ACCOUNT DELETED!` and blocks logging back in with those credentials | [ ] | [ ] | [ ] | |
 
----
+## 3. Catalog, Filters, Search and Product Details
 
-## 3. Product Catalog, Filtering, Search & Details
-
-| ID | Check Description | Chrome | Firefox | Edge | Notes |
+| ID | What to check | Chrome | Firefox | Edge | Notes |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| **CHK-CAT-01** | `/products` displays full product grid with image, price (`Rs. ...`), name, `Add to cart`, and `View Product` | [ ] | [ ] | [ ] | |
-| **CHK-CAT-02** | Sidebar `Category` accordion (`Women`, `Men`, `Kids`) expands and filters by subcategory | [ ] | [ ] | [ ] | |
-| **CHK-CAT-03** | Sidebar `Brands` list shows counts and filters catalog to selected brand | [ ] | [ ] | [ ] | |
-| **CHK-CAT-04** | Product Search returns relevant matches for valid keywords (case-insensitive / partial match) | [ ] | [ ] | [ ] | |
-| **CHK-CAT-05** | Product Search handles non-existent keywords, whitespace, and special characters gracefully (no crash/500) | [ ] | [ ] | [ ] | |
-| **CHK-CAT-06** | `/product_details/{id}` displays Name, Category, Price, Availability, Condition, Brand | [ ] | [ ] | [ ] | |
-| **CHK-CAT-07** | `Write Your Review` form validates required fields and shows `"Thank you for your review."` on valid submit | [ ] | [ ] | [ ] | |
+| **CAT-01** | `/products` loads all cards with image, price (`Rs. ...`), name, `Add to cart`, and `View Product` | [ ] | [ ] | [ ] | |
+| **CAT-02** | Left sidebar `Category` menu (`Women`, `Men`, `Kids`) expands and filters by subcategory | [ ] | [ ] | [ ] | |
+| **CAT-03** | Left sidebar `Brands` list shows counts and matches the number of items displayed | [ ] | [ ] | [ ] | |
+| **CAT-04** | Search finds relevant items for normal, lowercase, and partial keywords | [ ] | [ ] | [ ] | |
+| **CAT-05** | Search handles empty input, spaces, unknown words, and special characters without crashing | [ ] | [ ] | [ ] | |
+| **CAT-06** | `/product_details/{id}` shows Name, Category, Price, Availability, Condition, and Brand | [ ] | [ ] | [ ] | |
+| **CAT-07** | `Write Your Review` validates empty/bad inputs and shows `Thank you for your review.` when valid | [ ] | [ ] | [ ] | |
 
----
+## 4. Cart, Checkout, Payment and Invoice
 
-## 4. Shopping Cart, Checkout, Payment & Invoice
-
-| ID | Check Description | Chrome | Firefox | Edge | Notes |
+| ID | What to check | Chrome | Firefox | Edge | Notes |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| **CHK-CART-01** | Empty cart page (`/view_cart`) shows empty-state prompt and working link back to `/products` | [ ] | [ ] | [ ] | |
-| **CHK-CART-02** | `Add to cart` modal offers `Continue Shopping` and `View Cart` actions | [ ] | [ ] | [ ] | |
-| **CHK-CART-03** | Adding the same product multiple times increments quantity & recalculates line `Total` accurately | [ ] | [ ] | [ ] | |
-| **CHK-CART-04** | Adding custom quantity from Product Detail page (`quantity = 4`) reflects exact quantity & total in Cart | [ ] | [ ] | [ ] | |
-| **CHK-CART-05** | Invalid quantity inputs (`0`, `-1`, non-numeric) are rejected or sanitized safely | [ ] | [ ] | [ ] | |
-| **CHK-CART-06** | Clicking `X` removes item from Cart and updates total/empty state | [ ] | [ ] | [ ] | |
-| **CHK-CART-07** | Cart items added as guest persist after `Register / Login` during checkout | [ ] | [ ] | [ ] | |
-| **CHK-CART-08** | `/checkout` displays Delivery & Billing address matching user profile + accurate order summary | [ ] | [ ] | [ ] | |
-| **CHK-CART-09** | Payment form validates card fields (`Name on Card`, `Card Number`, `CVC`, `Expiration`) | [ ] | [ ] | [ ] | |
-| **CHK-CART-10** | `Pay and Confirm Order` confirms order (`"Congratulations! Your order has been confirmed!"`) and clears cart | [ ] | [ ] | [ ] | |
-| **CHK-CART-11** | `Download Invoice` downloads a non-empty invoice file containing order details | [ ] | [ ] | [ ] | |
+| **CART-01** | Empty `/view_cart` page shows an empty cart message and a working link back to `/products` | [ ] | [ ] | [ ] | |
+| **CART-02** | `Add to cart` popup gives working `Continue Shopping` and `View Cart` options | [ ] | [ ] | [ ] | |
+| **CART-03** | Adding the same product twice increases quantity and updates row `Total` | [ ] | [ ] | [ ] | |
+| **CART-04** | Changing quantity on the product page (e.g. `4`) carries the exact quantity and total into Cart | [ ] | [ ] | [ ] | |
+| **CART-05** | Invalid quantities (`0`, `-1`, letters) are blocked or handled safely | [ ] | [ ] | [ ] | |
+| **CART-06** | Clicking `X` deletes the item from Cart and updates total / empty state | [ ] | [ ] | [ ] | |
+| **CART-07** | Items added as a guest stay in the cart after registering or logging in during checkout | [ ] | [ ] | [ ] | |
+| **CART-08** | `/checkout` shows Delivery and Billing addresses matching the profile plus accurate order totals | [ ] | [ ] | [ ] | |
+| **CART-09** | Payment form validates card fields (`Name on Card`, `Card Number`, `CVC`, `Expiration`) | [ ] | [ ] | [ ] | |
+| **CART-10** | `Pay and Confirm Order` shows `Congratulations! Your order has been confirmed!` and clears the cart | [ ] | [ ] | [ ] | |
+| **CART-11** | `Download Invoice` saves a non-empty file with the order details | [ ] | [ ] | [ ] | |
 
----
+## 5. Contact Us and Newsletter
 
-## 5. Contact Us & Newsletter Subscription
-
-| ID | Check Description | Chrome | Firefox | Edge | Notes |
+| ID | What to check | Chrome | Firefox | Edge | Notes |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| **CHK-FORM-01** | `/contact_us` submits valid form + file attachment, handles browser JS `confirm/alert`, and displays success banner | [ ] | [ ] | [ ] | |
-| **CHK-FORM-02** | `/contact_us` enforces required email validation and handles invalid/empty inputs gracefully | [ ] | [ ] | [ ] | |
-| **CHK-FORM-03** | Footer `Subscription` accepts valid email on Home and Cart pages (`"You have been successfully subscribed!"`) | [ ] | [ ] | [ ] | |
-| **CHK-FORM-04** | Footer `Subscription` blocks invalid email formats via HTML5/form validation | [ ] | [ ] | [ ] | |
+| **FORM-01** | `/contact_us` submits form with a file attachment, handles the browser JS popup, and shows success text | [ ] | [ ] | [ ] | |
+| **FORM-02** | `/contact_us` validates required email and handles empty/invalid inputs | [ ] | [ ] | [ ] | |
+| **FORM-03** | Footer `Subscription` works with a valid email on both Home and Cart pages (`You have been successfully subscribed!`) | [ ] | [ ] | [ ] | |
+| **FORM-04** | Footer `Subscription` blocks invalid email formats | [ ] | [ ] | [ ] | |
 
----
+## 6. Screen Sizes and Layout (Chrome DevTools Device Mode)
 
-## 6. Responsive Layout & UI Integrity Checks (Chrome DevTools Device Mode)
-
-| ID | Viewport | Check Description | Status | Notes |
+| ID | Screen size | What to check | Status | Notes |
 | :--- | :--- | :--- | :---: | :--- |
-| **CHK-RWD-01** | `1920 × 1080` | No broken images, overlapping banners, or misaligned grid cards | [ ] | |
-| **CHK-RWD-02** | `1366 × 768` | Header navigation remains single-line or clean; checkout CTAs fit comfortably | [ ] | |
-| **CHK-RWD-03** | `390 × 844` (Mobile) | No horizontal scroll (`overflow-x`) on Home, Products, Product Details, Cart, Checkout | [ ] | |
-| **CHK-RWD-04** | `390 × 844` (Mobile) | Responsive navbar/hamburger menu toggles and closes cleanly | [ ] | |
-| **CHK-RWD-05** | `390 × 844` (Mobile) | Third-party ad banners or sticky elements do NOT obscure `Add to cart`, `Proceed To Checkout`, or `Pay` buttons | [ ] | |
+| **RWD-01** | `1920 x 1080` | No broken images, overlapping banners, or crooked product cards | [ ] | |
+| **RWD-02** | `1366 x 768` | Header menu fits cleanly; checkout buttons are easy to see and click | [ ] | |
+| **RWD-03** | `390 x 844` (Mobile) | No horizontal page scroll on Home, Products, Product Details, Cart, and Checkout | [ ] | |
+| **RWD-04** | `390 x 844` (Mobile) | Mobile menu (hamburger icon) opens and closes properly | [ ] | |
+| **RWD-05** | `390 x 844` (Mobile) | Ads or sticky blocks do not cover `Add to cart`, `Proceed To Checkout`, or `Pay` buttons | [ ] | |

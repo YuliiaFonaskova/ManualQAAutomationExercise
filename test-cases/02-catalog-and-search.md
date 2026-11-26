@@ -3,12 +3,79 @@
 Module: Products Catalog, Categories, Brands, Search, Product Page, Reviews  
 URL: `https://automationexercise.com/products`
 
-| ID | Title | Preconditions & Data | Steps | Expected Result | Priority | Status |
-| :--- | :--- | :--- | :--- | :--- | :---: | :---: |
-| **TC-CAT-001** | Browse all products and check cards | On `/` | 1. Click `Products` in the header.<br>2. Check product cards, images, prices, and DevTools `Network`/`Console`. | Opens `/products`. All cards show an image (no `404`), title, price (`Rs. ...`), `Add to cart`, and `View Product`. | High | Not executed |
-| **TC-CAT-002** | Filter by category and subcategory `[EP]` | On `/` or `/products` | 1. In left `Category` menu, click `Women` then `Dress`.<br>2. Check heading and items.<br>3. Click `Men` then `Tshirts`. | Opens `/category_products/...`. Heading changes to `WOMEN - DRESS PRODUCTS` / `MEN - TSHIRTS PRODUCTS` and only matching items appear. | High | Not executed |
-| **TC-CAT-003** | Filter by brand and check item count | On `/products` | 1. Note the number in brackets next to any brand (e.g. `Polo (6)`).<br>2. Click that brand.<br>3. Count the displayed product cards. | Heading shows `BRAND - <NAME> PRODUCTS`. Card count matches the number in the sidebar (report mismatch as a bug). | Medium | Not executed |
-| **TC-CAT-004** | Search with valid keywords `[EP]` | On `/products`. Data: `"Top"`, `"top"`, `"Blue"` | 1. Search `"Top"`.<br>2. Check `SEARCHED PRODUCTS` results.<br>3. Repeat with `"top"` and `"Blue"`. | Returned items match the query. Upper/lowercase and partial words work consistently. | High | Not executed |
-| **TC-CAT-005** | Search empty, unknown, and special chars `[BVA / Negative]` | On `/products`. Data: `""`, `"   "`, `"NonExistentXYZ999"`, `"<script>alert(1)</script>"` | 1. Submit empty search.<br>2. Search `"NonExistentXYZ999"`.<br>3. Search `"<script>alert(1)</script>"`. | No HTTP `500` or JS errors. Empty/unknown queries show a clean empty state or full list; script tags do not trigger an alert (no XSS). | Medium | Not executed |
-| **TC-CAT-006** | Check product detail page fields | On `/products` | 1. Click `View Product` on any item.<br>2. Check `/product_details/{id}`. | Page shows product name, category, price, `Availability`, `Condition`, `Brand`, `Quantity` input, `Add to cart`, and review form without blank/broken fields. | High | Not executed |
-| **TC-CAT-007** | Submit product review (valid & invalid) `[EP]` | On `/product_details/1` | 1. Leave fields empty and click `Submit`.<br>2. Enter invalid email (`not-an-email`) + text and click `Submit`.<br>3. Enter valid name, email (`yuliia.review@example.com`), and review text, then click `Submit`. | Steps 1-2 block submission via validation. Step 3 shows `Thank you for your review.`. | Low | Not executed |
+### CAT-001: Browse all products and check product cards
+Priority: High | Status: Not executed  
+Precondition: User is on the home page `/`.
+
+**Steps:**
+1. Click `Products` in the top navigation bar.
+2. Check the `ALL PRODUCTS` heading, product cards, images, prices, and DevTools `Network`/`Console`.
+
+Expected: Opens `/products`. Product cards load with visible images (no `404` errors in Network), product name, price (`Rs. ...`), `Add to cart` button, and `View Product` link.
+
+### CAT-002: Filter products by category and subcategory [EP]
+Priority: High | Status: Not executed  
+Precondition: User is on `/` or `/products`.
+
+**Steps:**
+1. In the left `Category` sidebar, click `Women`, then click `Dress`.
+2. Check the page heading and shown products.
+3. Click `Men`, then click `Tshirts` and check the updated list.
+
+Expected: Selecting `Women` > `Dress` opens `/category_products/...` with heading `WOMEN - DRESS PRODUCTS` and shows only dresses. Selecting `Men` > `Tshirts` updates the heading to `MEN - TSHIRTS PRODUCTS` and filters the grid accordingly.
+
+### CAT-003: Filter by brand and compare card count with sidebar number
+Priority: Medium | Status: Not executed  
+Precondition: User is on `/products`.
+
+**Steps:**
+1. In the left `Brands` list, note the number in brackets next to a brand (for example `Polo (6)`).
+2. Click that brand link.
+3. Count how many product cards actually appear on `/brand_products/<Brand>`.
+
+Expected: Heading updates to `BRAND - <BRAND NAME> PRODUCTS`, and the number of shown cards matches the count in the sidebar (if they don't match, log it as a bug).
+
+### CAT-004: Search products with valid keywords [EP]
+Priority: High | Status: Not executed  
+Precondition: User is on `/products`.  
+Test data: `"Top"`, `"top"`, `"Blue"`
+
+**Steps:**
+1. Type `"Top"` into `Search Product` and click the search button.
+2. Check the `SEARCHED PRODUCTS` heading and results.
+3. Repeat with lowercase `"top"` and partial word `"Blue"`.
+
+Expected: Shown products match the search keyword. Uppercase and lowercase queries return the same items, and partial words find matching titles.
+
+### CAT-005: Search with empty input, unknown word, and special characters [BVA / Negative]
+Priority: Medium | Status: Not executed  
+Precondition: User is on `/products`.  
+Test data: `""` (empty), `"   "` (spaces), `"NonExistentProductXYZ999"`, `"<script>alert(1)</script>"`
+
+**Steps:**
+1. Click search with an empty field (and with spaces only).
+2. Search for `"NonExistentProductXYZ999"`.
+3. Search for `"<script>alert(1)</script>"`.
+
+Expected: No HTTP `500` errors or broken page layout. Empty/unknown queries show either a clean empty state or the full list, and `<script>` tags are treated as plain text (no popup alert / XSS).
+
+### CAT-006: Check product detail page attributes
+Priority: High | Status: Not executed  
+Precondition: User is on `/products`.
+
+**Steps:**
+1. Click `View Product` on any product card.
+2. Check the `/product_details/{id}` page.
+
+Expected: Product name, category, price, `Availability`, `Condition`, `Brand`, `Quantity` input, `Add to cart` button, and `Write Your Review` section are all visible with no missing or broken values.
+
+### CAT-007: Submit a product review (valid and invalid inputs) [EP]
+Priority: Low | Status: Not executed  
+Precondition: User is on `/product_details/1`.
+
+**Steps:**
+1. In `Write Your Review`, leave all fields empty and click `Submit`.
+2. Enter an invalid email (`not-an-email`) with a name and review text, then click `Submit`.
+3. Enter valid Name (`Yuliia`), Email (`yuliia.review@example.com`), and Review text (`"Good quality fabric."`), then click `Submit`.
+
+Expected: Steps 1 and 2 block submission with validation prompts. Step 3 shows `Thank you for your review.`.

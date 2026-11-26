@@ -1,108 +1,83 @@
-# Test Plan — Automation Exercise (Manual QA)
+# Test Plan: Automation Exercise
 
-**Project:** Manual QA Portfolio — Automation Exercise  
-**Target Web UI:** `https://automationexercise.com/`  
-**Target API:** `https://automationexercise.com/api_list`  
-**Reference Document:** [01-product-and-risk-analysis.md](./01-product-and-risk-analysis.md)  
-**Test Design Lead / QA Engineer:** Yuliia Fonaskova  
+Web store: `https://automationexercise.com/`  
+API docs: `https://automationexercise.com/api_list`  
+Based on: [01-product-and-risk-analysis.md](./01-product-and-risk-analysis.md)  
+Author: Yuliia Fonaskova
 
----
+## 1. Goals
 
-## 1. Test Objectives
+1. Check the main e-commerce user flows from start to finish: registration, login/logout, catalog browsing, filters and search, reviews, cart, checkout, mock payment, and invoice download.
+2. Catch functional, validation, layout, and console/network bugs using Chrome DevTools and formal test design techniques.
+3. Test all 14 REST API scenarios from `/api_list` in Postman, paying close attention to real HTTP status codes vs. JSON `responseCode`.
+4. Verify the store works properly in Chrome, Firefox, and Edge, as well as on mobile screen sizes.
 
-1. Verify end-to-end functional correctness of core e-commerce user flows: registration, login/logout, catalog browsing, search & filtering, product reviews, cart management, checkout, mock payment, and invoice download.
-2. Identify high-impact UI, functional, validation, and integration defects using structured test design techniques and **Chrome DevTools** (`Network`, `Console`, `Application`, responsive emulation).
-3. Validate the 14 REST API scenarios from `/api_list` in **Postman**, specifically checking contract compliance and discrepancies between HTTP transport status codes and JSON `responseCode` fields.
-4. Ensure consistent layout and usability across the three primary desktop browsers (**Google Chrome**, **Mozilla Firefox**, **Microsoft Edge**) and mobile viewports.
+## 2. Scope
 
----
+- **In scope:** All store modules from [01-product-and-risk-analysis.md](./01-product-and-risk-analysis.md), cross-browser checks (`Chrome`, `Firefox`, `Edge`), responsive checks in Chrome DevTools, and Postman API testing (`/api_list`).
+- **Out of scope:** Automated test code, real payment gateways, third-party ad behavior (unless it blocks site buttons), load testing, and real email delivery.
 
-## 2. Scope Summary
+## 3. Test design techniques
 
-- **In-Scope:** All functional modules defined in [01-product-and-risk-analysis.md](./01-product-and-risk-analysis.md#4-testing-scope), cross-browser verification (`Chrome`, `Firefox`, `Edge`), responsive layout checks (`Desktop` + `Mobile` DevTools viewports), and Postman API suite (`/api_list`).
-- **Out-of-Scope:** Automated test code, real payment gateway clearing, third-party ad-network behavior (except UI-blocking overlays), performance/load testing, and real SMTP inbox delivery.
+- **Equivalence Partitioning (EP):** Used for email inputs (signup, login, reviews, Contact Us, newsletter), invalid login combinations, search queries, and card fields.
+- **Boundary Value Analysis (BVA):** Used for product quantity (`-1`, `0`, `1`, `4`), short password (`1` char), empty search queries, and expired card dates.
+- **Decision Table:** Used in `03-cart-and-checkout.md` to cover combinations of user login state, cart state (empty vs. non-empty), and payment field validity.
+- **State Transition:** Used for account states (`Not registered -> Active -> Logged out -> Deleted -> Login attempt`) and cart persistence (`Guest cart -> Login/Signup -> Order placed -> Empty cart`).
+- **Exploratory testing:** Free exploration across all pages with Chrome DevTools (`Network` and `Console`) open to spot unexpected UI glitches, ad overlays, or failed requests.
 
----
+## 4. Browsers and test environments
 
-## 3. Test Approach & Test Design Techniques
+All testing is done manually on Windows against `https://automationexercise.com/`.
 
-To demonstrate systematic test coverage rather than ad-hoc clicking, formal test design techniques are mapped directly to product modules:
+### Desktop browsers
+- **Google Chrome (latest):** Full execution of all checklist items and test cases, DevTools inspection (`Network`, `Console`), and mobile viewport checks.
+- **Mozilla Firefox (latest):** Cross-browser smoke checks and main purchase flow (`Products -> Cart -> Checkout -> Payment -> Invoice`), plus Contact Us file upload and JS alert check.
+- **Microsoft Edge (latest):** Cross-browser smoke checks, main purchase flow, invoice download, and footer subscription.
 
-| Technique | Applied Modules / Fields | Why This Technique Fits |
-| :--- | :--- | :--- |
-| **Equivalence Partitioning (EP)** | Email formats (`Signup`, `Login`, `Newsletter`, `Contact Us`), card fields, password inputs, search queries, file upload types | Groups valid and invalid input classes cleanly without redundant cases |
-| **Boundary Value Analysis (BVA)** | Product `Quantity` input (`-1`, `0`, `1`, large integers), text length limits, card CVC/month/year boundaries | Catches off-by-one, zero/negative quantity, and field-length truncation bugs |
-| **Decision Table Testing** | Checkout flow combinations (`Guest` vs. `Logged-in` × `Empty Cart` vs. `Non-empty Cart` × `Valid` vs. `Invalid Payment`) | Ensures every business rule combination in the purchase funnel has an explicit expected outcome |
-| **State Transition Testing** | User account lifecycle (`Unregistered → Active → Logged Out → Deleted → Login Attempt`); Cart persistence (`Guest Cart → Auth → Merged/Retained Cart → Order Placed → Empty Cart`) | Validates state integrity across navigation, page reloads, and authentication transitions |
-| **Exploratory Testing (Session-Based)** | All modules with Chrome DevTools open | Uncovers unexpected edge cases, console errors, broken network calls, and third-party ad layout interference |
+### Screen sizes (Chrome DevTools Device Mode)
+- `1920 x 1080` (Desktop): Full grid, sidebar, banners.
+- `1366 x 768` (Laptop): Header menu fit, product cards, cart table.
+- `390 x 844` / `375 x 667` (Mobile): Hamburger menu, horizontal scroll (`overflow-x`), and making sure ads or sticky blocks don't cover `Add to cart` or `Proceed To Checkout`.
 
----
-
-## 4. Test Environments & Browser Matrix
-
-Testing is performed manually on Windows against the live public demo environment (`https://automationexercise.com/`).
-
-### Desktop Browsers (Primary Matrix)
-| Browser | Scope of Execution |
-| :--- | :--- |
-| **Google Chrome (Latest)** | Full scripted test case execution, exploratory testing, DevTools (`Network`, `Console`, `Application`), responsive viewport checks |
-| **Mozilla Firefox (Latest)** | Cross-browser smoke & core purchase funnel (`Catalog → Cart → Checkout → Payment`), CSS/form rendering, file upload & JS alert handling |
-| **Microsoft Edge (Latest)** | Cross-browser smoke & core purchase funnel, header navigation, invoice download, footer subscription |
-
-### Viewport & Responsive Matrix (via Chrome DevTools Device Mode)
-| Viewport Category | Target Resolution | Focus Areas |
-| :--- | :--- | :--- |
-| **Desktop Wide** | `1920 × 1080` | Full layout, sidebar alignment, multi-column product grid |
-| **Laptop Standard** | `1366 × 768` | Header menu wrapping, above-the-fold CTAs, cart table readability |
-| **Mobile Portrait** | `390 × 844` / `375 × 667` | Hamburger menu, horizontal overflow, sticky/ad overlap over `Add to cart` & `Proceed To Checkout` |
-
-### API Testing Environment
+### API testing
 - **Tool:** Postman Desktop
-- **Collection & Env:** `api-testing/automation-exercise.postman_collection.json`, `api-testing/automation-exercise.postman_environment.json`
-- **Payload Format:** `multipart/form-data` (as required by the backend for `POST`/`PUT`/`DELETE` endpoints)
+- **Scope:** All 14 endpoints listed on `/api_list` (positive and negative scenarios, checking `multipart/form-data` parameters where required).
 
----
+## 5. Entry and exit criteria
 
-## 5. Entry & Exit Criteria
+### Entry criteria
+- Risk analysis (`01-product-and-risk-analysis.md`) is ready.
+- Target website and `/api_list` are online and accessible.
+- Checklist and test cases are prepared.
 
-### Entry Criteria
-- `docs/01-product-and-risk-analysis.md` approved and risk priorities defined.
-- SUT (`https://automationexercise.com/`) and `/api_list` are reachable in target browsers.
-- Checklist (`checklists/functional-and-ui-checklist.md`), Test Cases (`test-cases/*.md`), and Postman Collection are ready for execution.
+### Exit criteria
+- All checklist items and test cases have a recorded status (`Pass`, `Fail`, or `Blocked`).
+- All 14 `/api_list` requests are tested in Postman and exported with an API test report.
+- All found defects are logged in `bug-reports/` with reproduction steps, Severity/Priority, and DevTools or screenshot proof.
+- A short summary report (`docs/03-test-summary-report.md`) is completed with final numbers.
 
-### Exit Criteria
-- **100%** of planned functional checklist items and test cases executed (status recorded as `Pass`, `Fail`, or `Blocked`).
-- **100%** of the 14 `/api_list` endpoints executed in Postman and documented in `api-testing/api-test-report.md`.
-- Every discovered defect logged in `bug-reports/` with reproducible steps, Severity/Priority, and DevTools/screenshot evidence.
-- Final metrics and release quality recommendation summarized in `docs/03-test-summary-report.md`.
+## 6. Bug severity and priority rules
 
----
+### Severity (how badly it breaks the site)
+- **Critical:** Main store flow is completely blocked (cannot register, add to cart, checkout, pay, or download invoice) with no workaround.
+- **High:** Major feature fails or shows wrong data (wrong cart total, guest cart lost after login, API contract mismatch) with a hard workaround.
+- **Medium:** Non-blocking bug or missing validation where a user can still continue (unclear error message, minor filter issue).
+- **Low:** Cosmetic issue (spacing, alignment, typo, minor console warning).
 
-## 6. Defect Classification Policy
+### Priority (how fast it should be fixed)
+- **P1:** Fix immediately (blocks orders, payments, or registration).
+- **P2:** Fix in current release (hurts trust, catalog browsing, or conversion).
+- **P3:** Fix in next sprint (moderate UX or validation issue).
+- **P4:** Fix later when there is capacity (minor visual polish).
 
-### Severity (Technical / Functional Impact)
-- **Critical (Blocker):** Core e-commerce funnel completely blocked (e.g., cannot register, cannot add to cart, checkout/payment crashes, invoice unavailable) with no workaround.
-- **High (Major):** Major feature broken or produces wrong business data (e.g., wrong cart total calculation, guest cart lost on login, API returns misleading contract error) with difficult workaround.
-- **Medium (Moderate):** Non-blocking functional issue or form validation gap where a workaround exists (e.g., missing error message on invalid field, minor filter glitch).
-- **Low (Minor / Cosmetic):** UI misalignment, typo, non-blocking console warning, or minor responsive spacing issue.
+## 7. Project files and status
 
-### Priority (Business Fix Order)
-- **P1 (Urgent):** Must be fixed immediately — directly blocks revenue/checkout or user registration.
-- **P2 (High):** Fix in current release cycle — degrades conversion, trust, or catalog discoverability.
-- **P3 (Medium):** Fix in upcoming sprint — moderate UX/validation improvement.
-- **P4 (Low):** Fix when capacity permits — cosmetic polish.
-
----
-
-## 7. Test Deliverables
-
-| Deliverable | Path | Status |
+| File | Purpose | Status |
 | :--- | :--- | :--- |
-| Product & Risk Analysis | `docs/01-product-and-risk-analysis.md` | Completed |
-| Test Plan | `docs/02-test-plan.md` | Completed |
-| Functional & Responsive Checklist | `checklists/functional-and-ui-checklist.md` | Ready for Execution |
-| Detailed Test Cases (4 Modules) | `test-cases/01..04-*.md` | Ready for Execution |
-| Bug Reports & DevTools Evidence | `bug-reports/` | Pending Execution |
-| Postman Collection & Env | `api-testing/*.json` | Ready for Execution |
-| API Test Report | `api-testing/api-test-report.md` | Pending Execution |
-| Test Summary Report | `docs/03-test-summary-report.md` | Pending Execution |
+| `docs/01-product-and-risk-analysis.md` | Product overview, scope, risk matrix | Done |
+| `docs/02-test-plan.md` | Test strategy, browsers, criteria, bug rules | Done |
+| `checklists/functional-and-ui-checklist.md` | Cross-browser & responsive checklist | Ready to run |
+| `test-cases/01..04-*.md` | Detailed test cases for 4 store modules | Ready to run |
+| `bug-reports/` | Real defects found during testing + screenshots | Pending |
+| `api-testing/` | Postman collection, environment, and API report | Pending |
+| `docs/03-test-summary-report.md` | Final metrics and test summary | Pending |
