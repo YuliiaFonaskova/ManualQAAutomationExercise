@@ -1,0 +1,20 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary & local files
+*.tmp
+*.log
+*.bak
+~$*
+
+# Sensitive Postman / environment backups (keep committed templates clean)
+*.postman_globals.json
+*secret*.json
