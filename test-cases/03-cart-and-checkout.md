@@ -13,7 +13,7 @@ URL: `https://automationexercise.com/view_cart`
 | Expected result | Popup asks to `Register / Login` | `Proceed To Checkout` not available | Payment blocked; no order created | Order confirmed, cart cleared, invoice ready |
 
 ### CART-001: Add multiple products and check row totals
-Priority: Critical | Status: Not executed  
+Priority: Critical | Status: Pass  
 Precondition: Cart is empty; user is on `/products`.
 
 **Steps:**
@@ -25,7 +25,7 @@ Precondition: Cart is empty; user is on `/products`.
 Expected: `/view_cart` shows both products with Quantity `1` each, and `Price x Quantity` matches the `Total` column for both rows.
 
 ### CART-002: Custom quantity and invalid boundary values [BVA]
-Priority: High | Status: Not executed  
+Priority: High | Status: Fail (BUG-005, BUG-006)  
 Precondition: Cart is empty; user opens `/product_details/1`.
 
 **Steps:**
@@ -39,7 +39,7 @@ Expected:
 - `0`, `-1`, and `abc` should be blocked by validation and must not add zero/negative items or create negative totals in the cart (log as a bug if accepted).
 
 ### CART-003: Adding the same product twice updates quantity [State Transition]
-Priority: High | Status: Not executed  
+Priority: High | Status: Pass  
 Precondition: Cart is empty.
 
 **Steps:**
@@ -49,7 +49,7 @@ Precondition: Cart is empty.
 Expected: Cart shows one row for Product 1 with `Quantity = 2` and `Total = 2 x unit price` (not two separate rows with quantity 1).
 
 ### CART-004: Remove item from cart and check empty state [State Transition]
-Priority: High | Status: Not executed  
+Priority: High | Status: Pass  
 Precondition: Cart has at least 1 item; user is on `/view_cart`.
 
 **Steps:**
@@ -59,7 +59,7 @@ Precondition: Cart has at least 1 item; user is on `/view_cart`.
 Expected: Item disappears right away, `Cart is empty! Click here to buy products.` is shown, and the cart stays empty after page refresh.
 
 ### CART-005: Guest checkout: register during checkout and keep cart items [Decision Table R1 / State Transition]
-Priority: Critical | Status: Not executed  
+Priority: Critical | Status: Pass  
 Precondition: User is logged out (guest) and has at least 1 product in the cart.
 
 **Steps:**
@@ -72,7 +72,7 @@ Precondition: User is logged out (guest) and has at least 1 product in the cart.
 Expected: Items added before registration are still in the cart. Clicking `Proceed To Checkout` opens `/checkout` with the Delivery Address, Billing Address (matching registration details), and Order Review table.
 
 ### CART-006: Place order, check payment validation, and download invoice [Decision Table R3 & R4 / EP]
-Priority: Critical | Status: Not executed  
+Priority: Critical | Status: Fail (BUG-008)  
 Precondition: User is logged in, has items in the cart, and is on `/checkout`.
 
 **Steps:**

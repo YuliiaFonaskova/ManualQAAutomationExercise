@@ -44,17 +44,17 @@ Status marks: `[ ]` Pending | `[P]` Pass | `[F]` Fail | `[B]` Blocked
 
 | ID | What to check | Chrome | Firefox | Edge | Notes |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| `CART‑01` | Empty `/view_cart` page shows an empty cart message and a working link back to `/products` | [ ] | [ ] | [ ] | |
-| `CART‑02` | `Add to cart` popup gives working `Continue Shopping` and `View Cart` options | [ ] | [ ] | [ ] | |
-| `CART‑03` | Adding the same product twice increases quantity and updates row `Total` | [ ] | [ ] | [ ] | |
-| `CART‑04` | Changing quantity on the product page (e.g. `4`) carries the exact quantity and total into Cart | [ ] | [ ] | [ ] | |
-| `CART‑05` | Invalid quantities (`0`, `-1`, letters) are blocked or handled safely | [ ] | [ ] | [ ] | |
-| `CART‑06` | Clicking `X` deletes the item from Cart and updates total / empty state | [ ] | [ ] | [ ] | |
-| `CART‑07` | Items added as a guest stay in the cart after registering or logging in during checkout | [ ] | [ ] | [ ] | |
-| `CART‑08` | `/checkout` shows Delivery and Billing addresses matching the profile plus accurate order totals | [ ] | [ ] | [ ] | |
-| `CART‑09` | Payment form validates card fields (`Name on Card`, `Card Number`, `CVC`, `Expiration`) | [ ] | [ ] | [ ] | |
-| `CART‑10` | `Pay and Confirm Order` shows `Congratulations! Your order has been confirmed!` and clears the cart | [ ] | [ ] | [ ] | |
-| `CART‑11` | `Download Invoice` saves a non-empty file with the order details | [ ] | [ ] | [ ] | |
+| `CART‑01` | Empty `/view_cart` page shows an empty cart message and a working link back to `/products` | [P] | [ ] | [ ] | |
+| `CART‑02` | `Add to cart` popup gives working `Continue Shopping` and `View Cart` options | [F] | [ ] | [ ] | Buttons work, but modal stays open on browser Back (`BUG-007`) |
+| `CART‑03` | Adding the same product twice increases quantity and updates row `Total` | [P] | [ ] | [ ] | |
+| `CART‑04` | Changing quantity on the product page (e.g. `4`) carries the exact quantity and total into Cart | [P] | [ ] | [ ] | |
+| `CART‑05` | Invalid quantities (`0`, `-1`, letters) are blocked or handled safely | [F] | [ ] | [ ] | Letters blocked; `0`/`-1` accepted (`BUG-005`) and huge numbers return 500 (`BUG-006`) |
+| `CART‑06` | Clicking `X` deletes the item from Cart and updates total / empty state | [P] | [ ] | [ ] | |
+| `CART‑07` | Items added as a guest stay in the cart after registering or logging in during checkout | [P] | [ ] | [ ] | |
+| `CART‑08` | `/checkout` shows Delivery and Billing addresses matching the profile plus accurate order totals | [F] | [ ] | [ ] | Addresses and totals match, but thumbnail is stretched (`BUG-009`) |
+| `CART‑09` | Payment form validates card fields (`Name on Card`, `Card Number`, `CVC`, `Expiration`) | [F] | [ ] | [ ] | Empty fields blocked, but card number/CVC/expiry accept letters (`BUG-008`) |
+| `CART‑10` | `Pay and Confirm Order` shows `Congratulations! Your order has been confirmed!` and clears the cart | [P] | [ ] | [ ] | |
+| `CART‑11` | `Download Invoice` saves a non-empty file with the order details | [P] | [ ] | [ ] | Non-empty `.txt` invoice verified |
 
 ## 5. Contact Us and Newsletter
 
